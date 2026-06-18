@@ -1,0 +1,14 @@
+---
+references:
+  - "File: /app/main.py"
+generationTime: 2026-06-15T15:35:24.196Z
+---
+flowchart TD
+    A["App startup: get_settings()"] --> B["Create FastAPI app"]
+    B --> C["Register GET &quot;/&quot; endpoint"]
+    B --> D["Register GET &quot;/health&quot; endpoint"]
+    C --> E["Return message and environment"]
+    D --> F["Call check_database_connection()"]
+    F --> G{"Database ready?"}
+    G -->|Yes| H["Return status ok, database true"]
+    G -->|No| I["Return status ok, database false"]
