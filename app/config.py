@@ -14,6 +14,26 @@ class Settings(BaseSettings):
         validation_alias="DATABASE_URL",
     )
 
+    upload_storage_dir: str = Field(
+        default="storage/uploads",
+        validation_alias="UPLOAD_STORAGE_DIR",
+    )
+
+    redis_url: str = Field(
+        default="redis://localhost:6379/0",
+        validation_alias="REDIS_URL",
+    )
+
+    celery_broker_url: str = Field(
+        default="redis://localhost:6379/0",
+        validation_alias="CELERY_BROKER_URL",
+    )
+
+    celery_result_backend: str = Field(
+        default="redis://localhost:6379/1",
+        validation_alias="CELERY_RESULT_BACKEND",
+    )
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -24,8 +44,3 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
-
-
-# config.py reads DATABASE_URL       ↓
-# database.py creates async database engine
-# API routes can use database sessions later      ↓

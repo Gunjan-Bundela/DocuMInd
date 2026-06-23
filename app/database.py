@@ -1,8 +1,7 @@
 from collections.abc import AsyncGenerator
-
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-
+from sqlalchemy.orm import DeclarativeBase
 from app.config import get_settings
 
 
@@ -33,3 +32,7 @@ async def check_database_connection() -> bool:
         return True
     except Exception:
         return False
+
+class Base(DeclarativeBase):
+    pass
+
