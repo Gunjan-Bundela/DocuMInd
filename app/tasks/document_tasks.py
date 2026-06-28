@@ -5,7 +5,8 @@ from sqlalchemy import select
 
 from app.celery_app import celery_app
 from app.database import AsyncSessionLocal
-from app.models import Document, DocumentStatus
+from app.models import Document, DocumentChunk, DocumentStatus
+from app.services.embeddings import generate_embeddings
 from app.services.process_document import extract_and_chunk_pdf
 
 
@@ -26,7 +27,6 @@ async def _process_document_async(document_id: str) -> dict[str, str | int]:
                 "document_id": document_id,
                 "status": "failed",
                 "error": "Document not found.",
-
             }
 
         try:
@@ -34,6 +34,21 @@ async def _process_document_async(document_id: str) -> dict[str, str | int]:
             await db.commit()
 
             chunks = extract_and_chunk_pdf(document.storage_path)
+            embeddings = generate_embeddings(chunks)
+
+            if len(embeddings) != len(chunks):
+                raise ValueError("Embedding count did not match chunk count.")
+
+            for index, chunk in enumerate(chunks):
+                db.add(
+                    DocumentChunk(
+                        document_id=document.id,
+                        chunk_index=index,
+                        content=chunk,
+                        embedding=embeddings[index],
+                        token_count=None,
+                    )
+                )
 
             document.status = DocumentStatus.ready
             await db.commit()
@@ -54,8 +69,3 @@ async def _process_document_async(document_id: str) -> dict[str, str | int]:
                 "status": "failed",
                 "error": str(exc),
             }
-        
-
-
-
-        

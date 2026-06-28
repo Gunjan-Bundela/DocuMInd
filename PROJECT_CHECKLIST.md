@@ -4,7 +4,7 @@
 
 - [x] Rename `requirement.txt` to `requirements.txt`
 - [x] Rename `Readme.md` to `README.md`
-- [x] Fix `docker-compose.yml` filename
+- [x] Use Podman-compatible `compose.yml` filename
 - [x] Choose async database access
 
 ## 2. Create Local Environment
@@ -20,72 +20,76 @@
 
 ## 3. Set Up PostgreSQL
 
-- [ ] Add PostgreSQL service in Docker Compose
-- [ ] Enable `pgvector`
-- [ ] Confirm database starts locally
-- [ ] Confirm API can connect to database
-- [ ] Make `/health` return database as `true`
+- [x] Set up PostgreSQL locally, remotely, or with Podman
+- [x] Enable `pgvector`
+- [x] Confirm database starts locally
+- [x] Confirm API can connect to database
+- [x] Make `/health` return database as `true`
 
 ## 4. Add Database Models
 
-- [ ] Create `Document` model
-- [ ] Create `DocumentChunk` model
-- [ ] Add document status field
-- [ ] Add file metadata fields
-- [ ] Add chunk content fields
-- [ ] Add embedding/vector field later
+- [x] Create `Document` model
+- [x] Create `DocumentChunk` model
+- [x] Add document status field
+- [x] Add file metadata fields
+- [x] Add chunk content fields
+- [x] Add embedding/vector field later
 
 ## 5. Add Migrations
 
-- [ ] Add Alembic
-- [ ] Configure Alembic database URL
-- [ ] Create first migration
-- [ ] Run migration
-- [ ] Verify tables exist
+- [x] Add Alembic
+- [x] Configure Alembic database URL
+- [x] Create first migration
+- [x] Run migration
+- [x] Verify tables exist
 
 ## 6. Create Document Upload API
 
-- [ ] Add `POST /documents/upload`
-- [ ] Accept PDF upload
-- [ ] Save file locally first
-- [ ] Create document record in database
-- [ ] Return `document_id` and `status`
+- [x] Add `POST /documents/upload`
+- [x] Accept PDF upload
+- [x] Save file locally first
+- [x] Create document record in database
+- [x] Return `document_id` and `status`
 
 ## 7. Create Document Status API
 
-- [ ] Add `GET /documents/{document_id}/status`
-- [ ] Return document processing status
-- [ ] Handle missing document ID
+- [x] Add `GET /documents/{document_id}/status`
+- [x] Return document processing status
+- [x] Handle missing document ID
 
 ## 8. Add Text Extraction
 
-- [ ] Extract text from PDF
-- [ ] Handle empty or unreadable PDFs
-- [ ] Connect extraction to document processing flow
+- [x] Extract text from PDF
+- [x] Handle empty or unreadable PDFs
+- [x] Connect extraction to document processing flow
 
 ## 9. Add Chunking
 
-- [ ] Choose chunking strategy
-- [ ] Split extracted text into chunks
-- [ ] Store chunks in database
-- [ ] Include `document_id`
-- [ ] Include `chunk_index`
-- [ ] Include chunk content
+- [x] Choose chunking strategy
+- [x] Split extracted text into chunks
 
 ## 10. Add Redis And Celery
 
-- [ ] Add Redis service in Docker Compose
-- [ ] Add Celery configuration
-- [ ] Create Celery worker
-- [ ] Move document processing into background task
-- [ ] Return upload response without waiting for processing
+- [x] Configure Redis URL for local, remote, or Podman Redis
+- [x] Add Celery configuration
+- [x] Create Celery worker
+- [x] Move document processing into background task
+- [x] Return upload response without waiting for processing
+
+## 10.5 Save Chunks To Database
+
+- [x] Store chunks in `document_chunks`
+- [x] Include `document_id`
+- [x] Include `chunk_index`
+- [x] Include chunk content
+- [x] Mark document `ready` after chunks are saved
 
 ## 11. Add Embeddings
 
-- [ ] Add OpenAI API key to `.env.example`
-- [ ] Add OpenAI API key to local `.env`
-- [ ] Generate embeddings for chunks
-- [ ] Store embeddings in PostgreSQL using pgvector
+- [x] Add OpenAI API key to `.env.example`
+- [x] Add OpenAI API key to local `.env`
+- [x] Generate embeddings for chunks
+- [x] Store embeddings in PostgreSQL using pgvector
 
 ## 12. Add Vector Search
 
@@ -111,13 +115,13 @@
 - [ ] Add text extraction test
 - [ ] Add vector search test later
 
-## 15. Add Full Docker Compose Stack
+## 15. Add Full Podman Compose Stack
 
 - [ ] Add API service
 - [ ] Add PostgreSQL + pgvector service
 - [ ] Add Redis service
 - [ ] Add Celery worker service
-- [ ] Confirm full stack runs locally
+- [ ] Confirm full stack runs locally with Podman
 
 ## 16. Add S3 Storage
 
@@ -130,7 +134,7 @@
 
 - [ ] Add GitHub Actions workflow
 - [ ] Run tests in CI
-- [ ] Build Docker image
+- [ ] Build container image
 - [ ] Prepare deployment step
 
 ## 18. Add Production Deployment

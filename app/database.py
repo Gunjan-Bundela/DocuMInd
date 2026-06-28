@@ -1,16 +1,23 @@
 from collections.abc import AsyncGenerator
 from sqlalchemy import text
+from sqlalchemy.pool import NullPool
+from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 from app.config import get_settings
 
+
+class Base(DeclarativeBase):
+    pass
+
+# Base is the parent class for all database models.
 
 settings = get_settings()
 
 engine = create_async_engine(
     settings.database_url,
     echo=settings.debug,
-    pool_pre_ping=True,
+    poolclass=NullPool,
 )
 
 AsyncSessionLocal = async_sessionmaker(

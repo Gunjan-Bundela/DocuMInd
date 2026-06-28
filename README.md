@@ -29,3 +29,41 @@ http://localhost:8000
 http://localhost:8000/health
 http://localhost:8000/docs
 ```
+
+## Local Services With Podman
+
+Start the Podman machine once after installing Podman:
+
+```bash
+podman machine init
+podman machine start
+podman info
+```
+
+Start PostgreSQL and Redis:
+
+```bash
+podman compose up -d postgres redis
+```
+
+Check services:
+
+```bash
+podman ps
+podman exec -it documind_redis redis-cli ping
+podman exec -it documind_postgres psql -U documind -d documind
+```
+
+Run the API:
+
+```bash
+source .venv/bin/activate
+uvicorn app.main:app --reload
+```
+
+Run the Celery worker in another terminal:
+
+```bash
+source .venv/bin/activate
+celery -A app.celery_app.celery_app worker --loglevel=info
+```

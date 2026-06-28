@@ -5,6 +5,7 @@ from datetime import datetime
 from sqlalchemy import DateTime, Enum, ForeignKey, Integer, String, Text, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from pgvector.sqlalchemy import Vector
 
 from app.database import Base
 
@@ -16,6 +17,9 @@ class DocumentStatus(str, enum.Enum):
     failed = "failed"
 
 
+# enum.Enum is a Python way to define a fixed set of allowed values.
+
+
 class Document(Base):
     __tablename__ = "documents"
 
@@ -24,6 +28,8 @@ class Document(Base):
         primary_key=True,
         default=uuid.uuid4,
     )
+    # This creates an auto-generated unique ID column for each document/chunk.
+
     original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
     content_type: Mapped[str | None] = mapped_column(String(100))
     file_size: Mapped[int | None] = mapped_column(Integer)
@@ -70,7 +76,8 @@ class DocumentChunk(Base):
     content: Mapped[str] = mapped_column(Text, nullable=False)
     page_number: Mapped[int | None] = mapped_column(Integer)
     token_count: Mapped[int | None] = mapped_column(Integer)
-    embedding: Mapped[str | None] = mapped_column(Text)
+    # embedding: Mapped[str | None] = mapped_column(Text)
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(1536))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
