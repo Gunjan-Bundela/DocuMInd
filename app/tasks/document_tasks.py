@@ -8,6 +8,7 @@ from app.database import AsyncSessionLocal
 from app.models import Document, DocumentChunk, DocumentStatus
 from app.services.embeddings import generate_embeddings
 from app.services.process_document import extract_and_chunk_pdf
+from app.services.storage import open_stored_file
 
 
 @celery_app.task(name="process_document")
@@ -33,7 +34,9 @@ async def _process_document_async(document_id: str) -> dict[str, str | int]:
             document.status = DocumentStatus.processing
             await db.commit()
 
-            chunks = extract_and_chunk_pdf(document.storage_path)
+            # chunks = extract_and_chunk_pdf(document.storage_path)
+            local_file_path = open_stored_file(document.storage_path)
+            chunks = extract_and_chunk_pdf(local_file_path)
             embeddings = generate_embeddings(chunks)
 
             if len(embeddings) != len(chunks):

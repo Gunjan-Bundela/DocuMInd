@@ -1,17 +1,14 @@
 import uuid
-from pathlib import Path
-
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-
-from app.config import get_settings
 from app.database import get_db_session
 from app.models import Document, DocumentStatus
 from app.tasks.document_tasks import process_document
 from pydantic import BaseModel
 from app.services.vector_search import search_similar_chunks
 from app.services.qa import answer_question_from_chunks
+from app.services.storage import save_upload_file
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -48,20 +45,21 @@ async def upload_document(
             detail="Only PDF uploads are supported right now.",
         )
 
-    settings = get_settings()
+    # settings = get_settings()
+    # document_id = uuid.uuid4()
+    # document_dir = Path(settings.upload_storage_dir) / str(document_id)
+    # document_dir.mkdir(parents=True, exist_ok=True)
+    # storage_path = document_dir / "original.pdf"
+    # file_bytes = await file.read()
+    # storage_path.write_bytes(file_bytes)
     document_id = uuid.uuid4()
-    document_dir = Path(settings.upload_storage_dir) / str(document_id)
-    document_dir.mkdir(parents=True, exist_ok=True)
-
-    storage_path = document_dir / "original.pdf"
-    file_bytes = await file.read()
-    storage_path.write_bytes(file_bytes)
+    storage_path = await save_upload_file(file, document_id)
 
     document = Document(
         id=document_id,
         original_filename=file.filename or "original.pdf",
         content_type=file.content_type,
-        file_size=len(file_bytes),
+        file_size=None,
         storage_path=str(storage_path),
         status=DocumentStatus.uploaded,
     )

@@ -9,14 +9,14 @@
 
 ## 2. Create Local Environment
 
-- [ ] Create virtual environment
-- [ ] Activate virtual environment
-- [ ] Install dependencies
-- [ ] Create `.env` from `.env.example`
-- [ ] Start FastAPI locally
-- [ ] Check `/`
-- [ ] Check `/health`
-- [ ] Check `/docs`
+- [x] Create virtual environment
+- [x] Activate virtual environment
+- [x] Install dependencies
+- [x] Create `.env` from `.env.example`
+- [x] Start FastAPI locally
+- [x] Check `/`
+- [x] Check `/health`
+- [x] Check `/docs`
 
 ## 3. Set Up PostgreSQL
 
@@ -93,53 +93,53 @@
 
 ## 12. Add Vector Search
 
-- [ ] Generate embedding for user question
-- [ ] Search matching chunks in pgvector
-- [ ] Filter search by `document_id`
-- [ ] Return top relevant chunks
+- [x] Generate embedding for user question
+- [x] Search matching chunks in pgvector
+- [x] Filter search by `document_id`
+- [x] Return top relevant chunks
 
 ## 13. Add Question Answering API
 
-- [ ] Add `POST /documents/{document_id}/ask`
-- [ ] Accept user question
-- [ ] Retrieve relevant chunks
-- [ ] Send context and question to LLM
-- [ ] Return answer
-- [ ] Return source chunks
+- [x] Add `POST /documents/{document_id}/ask`
+- [x] Accept user question
+- [x] Retrieve relevant chunks
+- [x] Send context and question to LLM
+- [x] Return answer
+- [x] Return source chunks
 
 ## 14. Add Tests
 
-- [ ] Add health endpoint test
-- [ ] Add upload endpoint test
-- [ ] Add chunking test
-- [ ] Add text extraction test
-- [ ] Add vector search test later
+- [x] Add health endpoint test
+- [x] Add upload endpoint test
+- [x] Add chunking test
+- [x] Add text extraction test
+- [x] Add vector search test later
 
 ## 15. Add Full Podman Compose Stack
 
-- [ ] Add API service
-- [ ] Add PostgreSQL + pgvector service
-- [ ] Add Redis service
-- [ ] Add Celery worker service
-- [ ] Confirm full stack runs locally with Podman
+- [x] Add API service
+- [x] Add PostgreSQL + pgvector service
+- [x] Add Redis service
+- [x] Add Celery worker service
+- [x] Confirm full stack runs locally with Podman
 
 ## 16. Add S3 Storage
 
-- [ ] Add S3 config
-- [ ] Upload raw documents to S3
-- [ ] Keep local storage option for development
-- [ ] Store S3 path in document record
+- [x] Add S3 config
+- [x] Upload raw documents to S3
+- [x] Keep local storage option for development
+- [x] Store S3 path in document record
 
 ## 17. Add CI/CD
 
-- [ ] Add GitHub Actions workflow
+- [x] Add GitHub Actions workflow
 - [ ] Run tests in CI
 - [ ] Build container image
-- [ ] Prepare deployment step
+- [x] Prepare deployment step
 
 ## 18. Add Production Deployment
 
-- [ ] Choose AWS runtime
+- [x] Choose AWS runtime: ECS Fargate
 - [ ] Configure RDS PostgreSQL with pgvector
 - [ ] Configure S3 bucket
 - [ ] Configure Redis or ElastiCache
